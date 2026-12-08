@@ -1,303 +1,97 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sana Küçük Bir Not 🧸</title>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Quicksand', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            background: linear-gradient(135deg, #1a1625 0%, #3a2d4c 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 20px 15px 75px 15px;
-            color: #fff;
-            overflow-x: hidden;
-            position: relative;
-        }
-        .container {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 32px 24px;
-            border-radius: 28px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-            max-width: 640px;
-            width: 100%;
-            min-height: 270px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.5s ease;
-            position: relative;
-            z-index: 2;
-        }
-        .container.split {
-            flex-direction: row;
-            gap: 20px;
-            text-align: left;
-            align-items: flex-start;
-        }
-        .bear-section {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            transition: all 0.5s ease;
-            flex-shrink: 0;
-            padding: 10px;
-        }
-        .container.split .bear-section {
-            margin-top: 10px;
-            padding: 0;
-        }
-        .bear-circle {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: rgba(255, 117, 140, 0.15);
-            border: 3px solid #ff758c;
-            box-shadow: 0 10px 25px rgba(255, 117, 140, 0.35);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 80px;
-            user-select: none;
-            transition: all 0.4s ease;
-        }
-        .container.split .bear-circle {
-            width: 85px;
-            height: 85px;
-            font-size: 46px;
-        }
-        .tap-hint {
-            margin-top: 16px;
-            font-size: 16px;
-            color: #ffccd5;
-            text-align: center;
-        }
-        .content-section {
-            display: none;
-            flex: 1;
-            width: 100%;
-            animation: fadeIn 0.5s ease forwards;
-        }
-        .container.split .content-section {
-            display: block;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateX(15px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        h2 {
-            font-size: 20px;
-            color: #fff;
-            margin-bottom: 18px;
-            line-height: 1.4;
-        }
-        .buttons-area {
-            position: relative;
-            width: 100%;
-            height: 120px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        button {
-            border: none;
-            padding: 11px 24px;
-            border-radius: 50px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-        #yesBtn {
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
-            color: white;
-            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
-            z-index: 5;
-        }
-        #noBtn {
-            background: rgba(255, 255, 255, 0.15);
-            color: #eee;
-            margin-left: auto;
-        }
-        .hidden {
-            display: none !important;
-        }
-        .final-title {
-            font-family: 'Caveat', cursive;
-            font-size: 30px;
-            color: #ff8fa3;
-            margin-bottom: 12px;
-            line-height: 1.15;
-        }
-        .sad-bear-box {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            background: rgba(0, 0, 0, 0.28);
-            padding: 16px;
-            border-radius: 16px;
-            border-left: 3px solid #ff758c;
-        }
-        .sad-bear-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 26px;
-        }
-        .final-note {
-            font-size: 14px;
-            color: #f1f1f1;
-            line-height: 1.6;
-        }
-        .final-note strong {
-            color: #ffccd5;
-        }
-        .bottom-snap {
-            position: fixed;
-            bottom: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(255, 252, 0, 0.14);
-            border: 1px solid rgba(255, 252, 0, 0.35);
-            color: #fffb96;
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-size: 13px;
-            text-align: center;
-            width: max-content;
-            max-width: 92%;
-            z-index: 3;
-            animation: slideUp 0.6s ease;
-        }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translate(-50%, 20px); }
-            to { opacity: 1; transform: translate(-50%, 0); }
-        }
-        .floating-heart {
-            position: fixed;
-            bottom: -20px;
-            font-size: 18px;
-            opacity: 0.5;
-            animation: floatUp 4s linear forwards;
-            pointer-events: none;
-            z-index: 1;
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(0) scale(0.8); opacity: 0.6; }
-            100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
-        }
-        @media (max-width: 480px) {
-            .container.split {
-                gap: 12px;
-                padding: 22px 15px;
-            }
-            .container.split .bear-circle {
-                width: 68px;
-                height: 68px;
-                font-size: 38px;
-            }
-            .final-title {
-                font-size: 25px;
-            }
-            .final-note {
-                font-size: 13.5px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sana Küçük Bir Not 🧸</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Quicksand',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(135deg,#1a1625,#3a2d4c);min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 15px 75px;color:#fff;overflow-x:hidden;position:relative}
+.container{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.15);padding:30px 22px;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.45);max-width:620px;width:100%;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.5s;position:relative;z-index:2;overflow:hidden}
+.container.split{flex-direction:row;gap:18px;text-align:left;align-items:flex-start}
+.bear-section{display:flex;flex-direction:column;align-items:center;cursor:pointer;flex-shrink:0;padding:10px}
+.container.split .bear-section{margin-top:8px;padding:0}
+.bear-circle{width:135px;height:135px;border-radius:50%;background:rgba(255,117,140,.15);border:3px solid #ff758c;box-shadow:0 10px 25px rgba(255,117,140,.35);display:flex;justify-content:center;align-items:center;font-size:75px;user-select:none;transition:.4s}
+.container.split .bear-circle{width:80px;height:80px;font-size:44px}
+.tap-hint{margin-top:15px;font-size:16px;color:#ffccd5;text-align:center}
+.content-section{display:none;flex:1;width:100%}
+.container.split .content-section{display:block}
+h2{font-size:19px;margin-bottom:16px;line-height:1.4}
+.buttons-area{position:relative;width:100%;height:115px;display:flex;align-items:center}
+button{border:none;padding:11px 22px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+#yesBtn{background:linear-gradient(135deg,#ff758c,#ff7eb3);color:#fff;box-shadow:0 5px 15px rgba(255,117,140,.4);z-index:5}
+#noBtn{background:rgba(255,255,255,.15);color:#eee;margin-left:auto}
+.hidden{display:none!important}
+.bismillah-box{text-align:center;padding:30px 10px;animation:pop .5s ease}
+.bismillah-text{font-family:'Caveat',cursive;font-size:34px;color:#ffd166;margin-top:10px}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.grid-reveal{animation:gridIn .7s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes gridIn{0%{clip-path:inset(50% 50% 50% 50%);opacity:0;transform:scale(.9)}100%{clip-path:inset(0 0 0 0);opacity:1;transform:scale(1)}}
+.final-title{font-family:'Caveat',cursive;font-size:29px;color:#ff8fa3;margin-bottom:10px}
+.sad-bear-box{display:flex;flex-direction:column;gap:8px;background:rgba(0,0,0,.28);padding:15px;border-radius:16px;border-left:3px solid #ff758c}
+.final-note{font-size:13.8px;color:#f1f1f1;line-height:1.55}
+.final-note strong{color:#ffccd5}
+.bottom-snap{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(255,252,0,.14);border:1px solid rgba(255,252,0,.35);color:#fffb96;padding:8px 15px;border-radius:30px;font-size:12.5px;text-align:center;width:max-content;max-width:92%;z-index:3}
+.heart{position:fixed;bottom:-20px;font-size:18px;animation:up 4s linear forwards;pointer-events:none;z-index:1}
+@keyframes up{0%{transform:translateY(0);opacity:.6}100%{transform:translateY(-105vh);opacity:0}}
+@media(max-width:480px){.container.split{gap:12px;padding:22px 14px}.container.split .bear-circle{width:65px;height:65px;font-size:36px}.final-title{font-size:24px}}
+</style>
 </head>
 <body>
-
-    <div class="container" id="mainCard">
-        <div class="bear-section" id="bearTrigger" onclick="openCard()">
-            <div class="bear-circle">🧸</div>
-            <p class="tap-hint" id="tapHint">Sana küçük bir şey söyleyeceğim...<br><strong>Dokun 👆</strong></p>
-        </div>
-
-        <div class="content-section">
-            <div id="questionBox">
-                <h2 id="questionText">Açmak istediğine emin misin?</h2>
-                <div class="buttons-area" id="buttonsArea">
-                    <button type="button" id="yesBtn" onclick="pressYes()">Evet</button>
-                    <button type="button" id="noBtn" onclick="pressNo()">Hayır</button>
-                </div>
-            </div>
-
-            <div id="finalBox" class="hidden">
-                <div class="final-title">Seninle ilk konuştuğumuzdan beri...</div>
-                <div class="sad-bear-box">
-                    <div class="sad-bear-header">🧸😔</div>
-                    <div class="final-note">
-                        Seninle ilk konuştuğumuzdan beri senden hoşlanıyorum ama söyleyemedim. Korkudan mı bilmiyorum, ben de bu yolu buldum. Cevabın ne olur bilmiyorum, istediğim cevap olur mu bence çok düşük ihtimal...<br><br>
-                        <strong>Bir de şunu eklemiş olayım:</strong> Birini seversem tam severim; takılmasına veya sırf sevgilim olsun diye değil.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="snapFooter" class="bottom-snap hidden">
-        Sen Snapchat'e yaz, beni bi 10 saat ortalıkta göremezsin herhalde 👻🙈
-    </div>
-
-    <script>
-        var isOpened = false;
-        var yesCount = 0;
-        var noCount = 0;
-        var currentScale = 1;
-
-        var yesMessages = [
-            "Gerçekten emin misin? 🤔",
-            "Bak geri dönüşü yok ama...",
-            "Son kararın mı, açıyorum bak?",
-            "Çok az kaldı, bir kez daha yakala!"
-        ];
-
-        var noMessages = [
-            "Bence evet 😉",
-            "Yanlış tuş sanki 🙈",
-            "Hadi ama merak etmedin mi?",
-            "O tuş bozuk, diğerine bas 😄",
-            "Israr etme, evet de işte ✨"
-        ];
-
-        function openCard() {
-            if (!isOpened) {
-                isOpened = true;
-                document.getElementById("mainCard").classList.add("split");
-                document.getElementById("tapHint").classList.add("hidden");
-            }
-        }
-
-        function pressYes() {
-            yesCount++;
-            if (yesCount < 5) {
-                currentScale -= 0.12;
-                var yesBtn = document.getElementById("yesBtn");
-                var buttonsArea = document.getElementById("buttonsArea");
-                yesBtn.style.position = "absolute";
-
-                var maxX = buttonsArea.clientWidth - yesBtn.offsetWidth - 10;
-                var maxY = buttonsArea.clientHeight - yesBtn.offsetHeight - 5;
-                var randomX = Math.max(0, Math.floor(Math.random() * maxX));
-                var randomY = Math.max(0, Math.floor(Math.random() * maxY));
-
-                yesBtn.style.left = randomX + "px";
-                yesBtn.style.top = randomY + "px";
-                yesBtn.style.transform = "scale(" + currentScale + ")";
-
-                document.getElementById("questionText").innerText = yesMessages[yesCount - 1];
+<div class="container" id="mainCard">
+ <div class="bear-section" onclick="openCard()">
+  <div class="bear-circle">🧸</div>
+  <p class="tap-hint" id="tapHint">Sana küçük bir şey söyleyeceğim...<br><strong>Dokun 👆</strong></p>
+ </div>
+ <div class="content-section">
+  <div id="questionBox">
+   <h2 id="questionText">Açmak istediğine emin misin?</h2>
+   <div class="buttons-area" id="buttonsArea">
+    <button type="button" id="yesBtn" onclick="pressYes()">Evet</button>
+    <button type="button" id="noBtn" onclick="pressNo()">Hayır</button>
+   </div>
+  </div>
+  <div id="bismillahBox" class="bismillah-box hidden">
+   <div style="font-size:48px">❤️</div>
+   <div class="bismillah-text">Hakkımızda hayırlısı, Bismillah...</div>
+  </div>
+  <div id="finalBox" class="hidden">
+   <div class="final-title">Seninle ilk konuştuğumuzdan beri...</div>
+   <div class="sad-bear-box">
+    <div style="font-size:25px">🧸😔</div>
+    <div class="final-note">Seninle ilk konuştuğumuzdan beri senden hoşlanıyorum ama söyleyemedim. Korkudan mı bilmiyorum, ben de bu yolu buldum. Cevabın ne olur bilmiyorum, istediğim cevap olur mu bence çok düşük ihtimal...<br><br><strong>Bir de şunu eklemiş olayım:</strong> Birini seversem tam severim; takılmasına veya sırf sevgilim olsun diye değil.</div>
+   </div>
+  </div>
+ </div>
+</div>
+<div id="snapFooter" class="bottom-snap hidden">Sen Snapchat'e yaz, beni bi 10 saat ortalıkta göremezsin herhalde 👻🙈</div>
+<script>
+var opened=false,yCount=0,nCount=0,sc=1;
+var yMsgs=["Gerçekten emin misin? 🤔","Bak geri dönüşü yok ama...","Son kararın mı, açıyorum bak?","Çok az kaldı, bir kez daha yakala!"];
+var nMsgs=["Bence evet 😉","Yanlış tuş sanki 🙈","Hadi ama merak etmedin mi?","O tuş bozuk, diğerine bas 😄","Israr etme, evet de işte ✨"];
+function openCard(){if(!opened){opened=true;document.getElementById("mainCard").classList.add("split");document.getElementById("tapHint").classList.add("hidden");}}
+function pressYes(){
+ yCount++;
+ if(yCount<5){
+  sc-=0.12;var b=document.getElementById("yesBtn"),a=document.getElementById("buttonsArea");
+  b.style.position="absolute";
+  b.style.left=Math.max(0,Math.floor(Math.random()*(a.clientWidth-b.offsetWidth-10)))+"px";
+  b.style.top=Math.max(0,Math.floor(Math.random()*(a.clientHeight-b.offsetHeight-5)))+"px";
+  b.style.transform="scale("+sc+")";
+  document.getElementById("questionText").innerText=yMsgs[yCount-1];
+ }else{
+  document.getElementById("questionBox").classList.add("hidden");
+  var bis=document.getElementById("bismillahBox");bis.classList.remove("hidden");
+  setTimeout(function(){
+   bis.classList.add("hidden");
+   var fin=document.getElementById("finalBox");fin.classList.remove("hidden");fin.classList.add("grid-reveal");
+   document.getElementById("snapFooter").classList.remove("hidden");
+   setInterval(function(){var h=document.createElement("div");h.className="heart";h.innerText="🤍";h.style.left=Math.random()*100+"vw";document.body.appendChild(h);setTimeout(function(){h.remove();},4000);},600);
+  },2200);
+ }
+}
+function pressNo(){var b=document.getElementById("noBtn");b.innerText=nMsgs[nCount%nMsgs.length];nCount++;}
+</script>
+</body>
+</html>
