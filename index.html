@@ -4,55 +4,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sana Küçük Bir Not 🧸</title>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Quicksand', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
         body {
-            background: linear-gradient(135deg, #1f1c2c 0%, #433a5e 100%);
+            background: linear-gradient(135deg, #1a1625 0%, #3a2d4c 100%);
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 20px 15px 75px 15px;
             color: #fff;
+            overflow-x: hidden;
+            position: relative;
         }
         .container {
             background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 35px 25px;
-            border-radius: 25px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-            max-width: 650px;
+            padding: 32px 24px;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            max-width: 640px;
             width: 100%;
+            min-height: 270px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: all 0.6s ease;
-            overflow: hidden;
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 2;
         }
         .container.split {
             flex-direction: row;
-            gap: 25px;
+            gap: 20px;
             text-align: left;
+            align-items: flex-start;
         }
         .bear-section {
             display: flex;
             flex-direction: column;
             align-items: center;
             cursor: pointer;
-            transition: all 0.6s ease;
+            transition: all 0.5s ease;
             flex-shrink: 0;
         }
+        .container.split .bear-section {
+            margin-top: 10px;
+        }
         .bear-circle {
-            width: 150px;
-            height: 150px;
+            width: 140px;
+            height: 140px;
             border-radius: 50%;
             background: rgba(255, 117, 140, 0.15);
             border: 3px solid #ff758c;
@@ -60,111 +70,153 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 85px;
+            font-size: 80px;
             user-select: none;
-            transition: all 0.5s ease;
-            animation: gentlePulse 2.5s infinite;
+            transition: all 0.4s ease;
+            animation: gentlePulse 2.2s infinite;
         }
         .container.split .bear-circle {
-            width: 105px;
-            height: 105px;
-            font-size: 58px;
+            width: 85px;
+            height: 85px;
+            font-size: 46px;
             animation: none;
         }
         @keyframes gentlePulse {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
+            50% { transform: scale(1.07); }
         }
         .tap-hint {
-            margin-top: 18px;
+            margin-top: 16px;
             font-size: 16px;
             color: #ffccd5;
             text-align: center;
-            line-height: 1.5;
         }
         .content-section {
             display: none;
             flex: 1;
-            animation: fadeIn 0.6s ease forwards;
+            width: 100%;
+            animation: fadeIn 0.5s ease forwards;
         }
         .container.split .content-section {
             display: block;
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateX(20px); }
+            from { opacity: 0; transform: translateX(15px); }
             to { opacity: 1; transform: translateX(0); }
         }
         h2 {
             font-size: 20px;
             color: #fff;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             line-height: 1.4;
         }
-        .buttons {
+        .buttons-area {
+            position: relative;
+            width: 100%;
+            height: 120px;
             display: flex;
             align-items: center;
             gap: 12px;
-            min-height: 55px;
         }
         button {
             border: none;
-            padding: 12px 26px;
+            padding: 11px 24px;
             border-radius: 50px;
             font-size: 15px;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
-            transition: transform 0.2s ease;
+            transition: all 0.25s ease;
         }
         #yesBtn {
             background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
             color: white;
             box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+            z-index: 5;
         }
         #noBtn {
             background: rgba(255, 255, 255, 0.15);
             color: #eee;
+            margin-left: auto;
         }
         .hidden {
             display: none !important;
         }
         .final-title {
-            font-size: 22px;
-            font-weight: bold;
+            font-family: 'Caveat', cursive;
+            font-size: 30px;
             color: #ff8fa3;
-            margin-bottom: 15px;
-            line-height: 1.3;
+            margin-bottom: 12px;
+            line-height: 1.15;
         }
         .sad-bear-box {
             display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            background: rgba(0, 0, 0, 0.25);
-            padding: 15px;
-            border-radius: 15px;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.28);
+            padding: 16px;
+            border-radius: 16px;
             border-left: 3px solid #ff758c;
         }
-        .sad-bear {
-            font-size: 36px;
-            line-height: 1;
-            flex-shrink: 0;
+        .sad-bear-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 26px;
         }
         .final-note {
-            font-size: 14.5px;
-            color: #e0e0e0;
+            font-size: 14px;
+            color: #f1f1f1;
             line-height: 1.6;
+        }
+        .final-note strong {
+            color: #ffccd5;
+        }
+        .bottom-snap {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 252, 0, 0.14);
+            border: 1px solid rgba(255, 252, 0, 0.35);
+            color: #fffb96;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            text-align: center;
+            width: max-content;
+            max-width: 92%;
+            z-index: 3;
+            animation: slideUp 0.6s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translate(-50%, 20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .floating-heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 18px;
+            opacity: 0.5;
+            animation: floatUp 4s linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0.6; }
+            100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
         }
         @media (max-width: 480px) {
             .container.split {
-                gap: 15px;
-                padding: 25px 18px;
+                gap: 12px;
+                padding: 22px 15px;
             }
             .container.split .bear-circle {
-                width: 85px;
-                height: 85px;
-                font-size: 46px;
+                width: 68px;
+                height: 68px;
+                font-size: 38px;
             }
             .final-title {
-                font-size: 18px;
+                font-size: 25px;
             }
             .final-note {
                 font-size: 13.5px;
@@ -175,46 +227,56 @@
 <body>
 
     <div class="container" id="mainCard">
-        <!-- Sol / Başlangıç Kısmı: Ayıcık -->
         <div class="bear-section" id="bearTrigger">
-            <div class="bear-circle" id="mainBear">🧸</div>
-            <p class="tap-hint" id="tapHint">Sana söylemem gereken bir şey var...<br><strong>Ayıcığa dokun 👆</strong></p>
+            <div class="bear-circle">🧸</div>
+            <p class="tap-hint" id="tapHint">Sana küçük bir şey söyleyeceğim...<br><strong>Dokun 👆</strong></p>
         </div>
 
-        <!-- Sağ Kısım: Sorular ve Final -->
-        <div class="content-section" id="rightContent">
-            <!-- Soru Aşaması -->
+        <div class="content-section">
             <div id="questionBox">
                 <h2 id="questionText">Açmak istediğine emin misin?</h2>
-                <div class="buttons">
+                <div class="buttons-area" id="buttonsArea">
                     <button type="button" id="yesBtn">Evet</button>
                     <button type="button" id="noBtn">Hayır</button>
                 </div>
             </div>
 
-            <!-- Final Aşaması -->
             <div id="finalBox" class="hidden">
-                <div class="final-title">Senden hoşlanıyorum ama söyleyemiyorum...</div>
+                <div class="final-title">Seninle ilk konuştuğumuzdan beri...</div>
                 <div class="sad-bear-box">
-                    <div class="sad-bear">🧸😔</div>
+                    <div class="sad-bear-header">🧸😔</div>
                     <div class="final-note">
-                        Korktuğumdan mı bilmiyorum veya çekindiğimden mi onu da bilmiyorum ama söyleyemedim. Ben de bu yolu buldum. Cevabın evet de hayır da olsa sorun değil ama cevabını bilmek istiyorum...
+                        Seninle ilk konuştuğumuzdan beri senden hoşlanıyorum ama söyleyemedim. Korkudan mı bilmiyorum, ben de bu yolu buldum. Cevabın ne olur bilmiyorum, istediğim cevap olur mu bence çok düşük ihtimal...<br><br>
+                        <strong>Bir de şunu eklemiş olayım:</strong> Birini seversem tam severim; takılmasına veya sırf sevgilim olsun diye değil.
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <div id="snapFooter" class="bottom-snap hidden">
+        Sen Snapchat'e yaz, beni bi 10 saat ortalıkta göremezsin herhalde 👻🙈
+    </div>
+
     <script>
         let isOpened = false;
         let yesCount = 0;
+        let noCount = 0;
         let currentScale = 1;
 
-        const messages = [
+        const yesMessages = [
             "Gerçekten emin misin? 🤔",
             "Bak geri dönüşü yok ama...",
             "Son kararın mı, açıyorum bak?",
-            "Çok az kaldı, bir kez daha bas..."
+            "Çok az kaldı, bir kez daha yakala!"
+        ];
+
+        const noMessages = [
+            "Bence evet 😉",
+            "Yanlış tuş sanki 🙈",
+            "Hadi ama merak etmedin mi?",
+            "O tuş bozuk, diğerine bas 😄",
+            "Israr etme, evet de işte ✨"
         ];
 
         const mainCard = document.getElementById("mainCard");
@@ -225,6 +287,8 @@
         const questionText = document.getElementById("questionText");
         const yesBtn = document.getElementById("yesBtn");
         const noBtn = document.getElementById("noBtn");
+        const buttonsArea = document.getElementById("buttonsArea");
+        const snapFooter = document.getElementById("snapFooter");
 
         bearTrigger.addEventListener("click", function() {
             if (!isOpened) {
@@ -237,22 +301,4 @@
         yesBtn.addEventListener("click", function() {
             yesCount++;
             if (yesCount < 5) {
-                currentScale -= 0.14;
-                yesBtn.style.transform = "scale(" + currentScale + ")";
-                questionText.innerText = messages[yesCount - 1];
-            } else {
-                questionBox.classList.add("hidden");
-                finalBox.classList.remove("hidden");
-            }
-        });
-
-        noBtn.addEventListener("click", function() {
-            noBtn.innerText = "Bence evet...";
-            setTimeout(function() {
-                noBtn.innerText = "Hayır";
-            }, 1000);
-        });
-    </script>
-
-</body>
-</html>
+                currentScale -= 0.12;
