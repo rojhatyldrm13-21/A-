@@ -56,9 +56,11 @@
             cursor: pointer;
             transition: all 0.5s ease;
             flex-shrink: 0;
+            padding: 10px;
         }
         .container.split .bear-section {
             margin-top: 10px;
+            padding: 0;
         }
         .bear-circle {
             width: 140px;
@@ -73,17 +75,11 @@
             font-size: 80px;
             user-select: none;
             transition: all 0.4s ease;
-            animation: gentlePulse 2.2s infinite;
         }
         .container.split .bear-circle {
             width: 85px;
             height: 85px;
             font-size: 46px;
-            animation: none;
-        }
-        @keyframes gentlePulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.07); }
         }
         .tap-hint {
             margin-top: 16px;
@@ -227,7 +223,7 @@
 <body>
 
     <div class="container" id="mainCard">
-        <div class="bear-section" id="bearTrigger">
+        <div class="bear-section" id="bearTrigger" onclick="openCard()">
             <div class="bear-circle">🧸</div>
             <p class="tap-hint" id="tapHint">Sana küçük bir şey söyleyeceğim...<br><strong>Dokun 👆</strong></p>
         </div>
@@ -236,8 +232,8 @@
             <div id="questionBox">
                 <h2 id="questionText">Açmak istediğine emin misin?</h2>
                 <div class="buttons-area" id="buttonsArea">
-                    <button type="button" id="yesBtn">Evet</button>
-                    <button type="button" id="noBtn">Hayır</button>
+                    <button type="button" id="yesBtn" onclick="pressYes()">Evet</button>
+                    <button type="button" id="noBtn" onclick="pressNo()">Hayır</button>
                 </div>
             </div>
 
@@ -259,19 +255,19 @@
     </div>
 
     <script>
-        let isOpened = false;
-        let yesCount = 0;
-        let noCount = 0;
-        let currentScale = 1;
+        var isOpened = false;
+        var yesCount = 0;
+        var noCount = 0;
+        var currentScale = 1;
 
-        const yesMessages = [
+        var yesMessages = [
             "Gerçekten emin misin? 🤔",
             "Bak geri dönüşü yok ama...",
             "Son kararın mı, açıyorum bak?",
             "Çok az kaldı, bir kez daha yakala!"
         ];
 
-        const noMessages = [
+        var noMessages = [
             "Bence evet 😉",
             "Yanlış tuş sanki 🙈",
             "Hadi ama merak etmedin mi?",
@@ -279,26 +275,29 @@
             "Israr etme, evet de işte ✨"
         ];
 
-        const mainCard = document.getElementById("mainCard");
-        const bearTrigger = document.getElementById("bearTrigger");
-        const tapHint = document.getElementById("tapHint");
-        const questionBox = document.getElementById("questionBox");
-        const finalBox = document.getElementById("finalBox");
-        const questionText = document.getElementById("questionText");
-        const yesBtn = document.getElementById("yesBtn");
-        const noBtn = document.getElementById("noBtn");
-        const buttonsArea = document.getElementById("buttonsArea");
-        const snapFooter = document.getElementById("snapFooter");
-
-        bearTrigger.addEventListener("click", function() {
+        function openCard() {
             if (!isOpened) {
                 isOpened = true;
-                mainCard.classList.add("split");
-                tapHint.classList.add("hidden");
+                document.getElementById("mainCard").classList.add("split");
+                document.getElementById("tapHint").classList.add("hidden");
             }
-        });
+        }
 
-        yesBtn.addEventListener("click", function() {
+        function pressYes() {
             yesCount++;
             if (yesCount < 5) {
                 currentScale -= 0.12;
+                var yesBtn = document.getElementById("yesBtn");
+                var buttonsArea = document.getElementById("buttonsArea");
+                yesBtn.style.position = "absolute";
+
+                var maxX = buttonsArea.clientWidth - yesBtn.offsetWidth - 10;
+                var maxY = buttonsArea.clientHeight - yesBtn.offsetHeight - 5;
+                var randomX = Math.max(0, Math.floor(Math.random() * maxX));
+                var randomY = Math.max(0, Math.floor(Math.random() * maxY));
+
+                yesBtn.style.left = randomX + "px";
+                yesBtn.style.top = randomY + "px";
+                yesBtn.style.transform = "scale(" + currentScale + ")";
+
+                document.getElementById("questionText").innerText = yesMessages[yesCount - 1];
