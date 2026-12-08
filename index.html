@@ -2,17 +2,17 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Sana Küçük Bir Not 🧸</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Quicksand',sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:linear-gradient(135deg,#1a1625,#3a2d4c);min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px 15px 75px;color:#fff;overflow-x:hidden;position:relative}
-.container{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.15);padding:30px 22px;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.45);max-width:620px;width:100%;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.5s;position:relative;z-index:2;overflow:hidden}
+.container{background:rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.15);padding:30px 22px;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.45);max-width:620px;width:100%;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.5s;position:relative;z-index:2;overflow:hidden}
 .container.split{flex-direction:row;gap:18px;text-align:left;align-items:flex-start}
-.bear-section{display:flex;flex-direction:column;align-items:center;cursor:pointer;flex-shrink:0;padding:10px}
+.bear-section{display:flex;flex-direction:column;align-items:center;cursor:pointer;flex-shrink:0;padding:12px}
 .container.split .bear-section{margin-top:8px;padding:0}
-.bear-circle{width:135px;height:135px;border-radius:50%;background:rgba(255,117,140,.15);border:3px solid #ff758c;box-shadow:0 10px 25px rgba(255,117,140,.35);display:flex;justify-content:center;align-items:center;font-size:75px;user-select:none;transition:.4s}
+.bear-circle{width:135px;height:135px;border-radius:50%;background:rgba(255,117,140,.15);border:3px solid #ff758c;box-shadow:0 10px 25px rgba(255,117,140,.35);display:flex;justify-content:center;align-items:center;font-size:75px;user-select:none;-webkit-user-select:none;transition:.4s}
 .container.split .bear-circle{width:80px;height:80px;font-size:44px}
 .tap-hint{margin-top:15px;font-size:16px;color:#ffccd5;text-align:center}
 .content-section{display:none;flex:1;width:100%}
@@ -33,17 +33,17 @@ button{border:none;padding:11px 22px;border-radius:50px;font-size:15px;font-weig
 .final-note{font-size:13.8px;color:#f1f1f1;line-height:1.55}
 .final-note strong{color:#ffccd5}
 .bottom-snap{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(255,252,0,.14);border:1px solid rgba(255,252,0,.35);color:#fffb96;padding:8px 15px;border-radius:30px;font-size:12.5px;text-align:center;width:max-content;max-width:92%;z-index:3}
-.music-btn{position:fixed;top:15px;right:15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:7px 13px;border-radius:20px;font-size:12px;cursor:pointer;z-index:10}
+.music-btn{position:fixed;top:15px;right:15px;background:rgba(255,117,140,.25);border:1px solid #ff758c;color:#fff;padding:8px 14px;border-radius:20px;font-size:12.5px;cursor:pointer;z-index:10}
 .heart{position:fixed;bottom:-20px;font-size:18px;animation:up 4s linear forwards;pointer-events:none;z-index:1}
 @keyframes up{0%{transform:translateY(0);opacity:.6}100%{transform:translateY(-105vh);opacity:0}}
 @media(max-width:480px){.container.split{gap:12px;padding:22px 14px}.container.split .bear-circle{width:65px;height:65px;font-size:36px}.final-title{font-size:24px}}
 </style>
 </head>
-<body onclick="startAudio()" ontouchstart="startAudio()">
-<audio id="bgMusic" src="sarki.mp3" autoplay loop preload="auto"></audio>
-<button type="button" id="musicBtn" class="music-btn" onclick="toggleMusic(event)">🔊 Islak Islak</button>
+<body>
+<audio id="bgMusic" src="sarki.mp3" loop playsinline preload="auto"></audio>
+<button type="button" id="musicBtn" class="music-btn" onclick="toggleMusic()">🎵 Şarkıyı Aç</button>
 <div class="container" id="mainCard">
- <div class="bear-section" onclick="openCard()">
+ <div class="bear-section" id="bearBtn" role="button" tabindex="0">
   <div class="bear-circle">🧸</div>
   <p class="tap-hint" id="tapHint">Sana küçük bir şey söyleyeceğim...<br><strong>Dokun 👆</strong></p>
  </div>
@@ -51,8 +51,8 @@ button{border:none;padding:11px 22px;border-radius:50px;font-size:15px;font-weig
   <div id="questionBox">
    <h2 id="questionText">Açmak istediğine emin misin?</h2>
    <div class="buttons-area" id="buttonsArea">
-    <button type="button" id="yesBtn" onclick="pressYes()">Evet</button>
-    <button type="button" id="noBtn" onclick="pressNo()">Hayır</button>
+    <button type="button" id="yesBtn">Evet</button>
+    <button type="button" id="noBtn">Hayır</button>
    </div>
   </div>
   <div id="midBox" class="mid-box hidden">
@@ -70,26 +70,18 @@ button{border:none;padding:11px 22px;border-radius:50px;font-size:15px;font-weig
 </div>
 <div id="snapFooter" class="bottom-snap hidden">Sen Snapchat'e yaz, beni bi 10 saat ortalıkta göremezsin herhalde 👻🙈</div>
 <script>
-var opened=false,yCount=0,nCount=0,sc=1,playing=false,manualMute=false;
+var opened=false,yCount=0,nCount=0,sc=1,playing=false;
 var yMsgs=["Gerçekten emin misin? 🤔","Bak geri dönüşü yok ama...","Son kararın mı, açıyorum bak?","Çok az kaldı, bir kez daha yakala!"];
 var nMsgs=["Bence evet 😉","Yanlış tuş sanki 🙈","Hadi ama merak etmedin mi?","O tuş bozuk, diğerine bas 😄","Israr etme, evet de işte ✨"];
-function startAudio(){
- if(!playing&&!manualMute){
-  var m=document.getElementById("bgMusic");
-  m.play().then(function(){playing=true;document.getElementById("musicBtn").innerText="🔊 Islak Islak";}).catch(function(){});
- }
-}
-window.addEventListener("load",startAudio);
-function toggleMusic(e){
- e.stopPropagation();
- var m=document.getElementById("bgMusic"),b=document.getElementById("musicBtn");
- if(playing){m.pause();b.innerText="🔇 Müzik Kapalı";playing=false;manualMute=true;}else{manualMute=false;m.play();b.innerText="🔊 Islak Islak";playing=true;}
-}
-function openCard(){
- startAudio();
+var m=document.getElementById("bgMusic"),mb=document.getElementById("musicBtn");
+function playSong(){m.play().then(function(){playing=true;mb.innerText="🔊 Islak Islak";}).catch(function(){mb.innerText="▶️ Müziği Başlat";});}
+function toggleMusic(){if(playing){m.pause();mb.innerText="🔇 Müzik Kapalı";playing=false;}else{playSong();}}
+document.getElementById("bearBtn").addEventListener("click",function(){
+ playSong();
  if(!opened){opened=true;document.getElementById("mainCard").classList.add("split");document.getElementById("tapHint").classList.add("hidden");}
-}
-function pressYes(){
+});
+document.getElementById("yesBtn").addEventListener("click",function(){
+ if(!playing)playSong();
  yCount++;
  if(yCount<5){
   sc-=0.12;var b=document.getElementById("yesBtn"),a=document.getElementById("buttonsArea");
@@ -108,8 +100,11 @@ function pressYes(){
    setInterval(function(){var h=document.createElement("div");h.className="heart";h.innerText="🤍";h.style.left=Math.random()*100+"vw";document.body.appendChild(h);setTimeout(function(){h.remove();},4000);},600);
   },2500);
  }
-}
-function pressNo(){var b=document.getElementById("noBtn");b.innerText=nMsgs[nCount%nMsgs.length];nCount++;}
+});
+document.getElementById("noBtn").addEventListener("click",function(){
+ if(!playing)playSong();
+ var b=document.getElementById("noBtn");b.innerText=nMsgs[nCount%nMsgs.length];nCount++;
+});
 </script>
 </body>
 </html>
