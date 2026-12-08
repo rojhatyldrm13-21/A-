@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Küçük Bir Not 🧸</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: linear-gradient(135deg, #1f1c2c 0%, #433a5e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 35px 25px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            max-width: 650px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s ease;
+            overflow: hidden;
+        }
+        .container.split {
+            flex-direction: row;
+            gap: 25px;
+            text-align: left;
+        }
+        .bear-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.6s ease;
+            flex-shrink: 0;
+        }
+        .bear-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 117, 140, 0.15);
+            border: 3px solid #ff758c;
+            box-shadow: 0 10px 25px rgba(255, 117, 140, 0.35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 85px;
+            user-select: none;
+            transition: all 0.5s ease;
+            animation: gentlePulse 2.5s infinite;
+        }
+        .container.split .bear-circle {
+            width: 105px;
+            height: 105px;
+            font-size: 58px;
+            animation: none;
+        }
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .tap-hint {
+            margin-top: 18px;
+            font-size: 16px;
+            color: #ffccd5;
+            text-align: center;
+            line-height: 1.5;
+        }
+        .content-section {
+            display: none;
+            flex: 1;
+            animation: fadeIn 0.6s ease forwards;
+        }
+        .container.split .content-section {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        h2 {
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        .buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 55px;
+        }
+        button {
+            border: none;
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        #yesBtn {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+        }
+        #noBtn {
+            background: rgba(255, 255, 255, 0.15);
+            color: #eee;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .final-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff8fa3;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        .sad-bear-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 3px solid #ff758c;
+        }
+        .sad-bear {
+            font-size: 36px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .final-note {
+            font-size: 14.5px;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        @media (max-width: 480px) {
+            .container.split {
+                gap: 15px;
+                padding: 25px 18px;
+            }
+            .container.split .bear-circle {
+                width: 85px;
+                height: 85px;
+                font-size: 46px;
+            }
+            .final-title {
+                font-size: 18px;
+            }
+            .final-note {
+                font-size: 13.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <!-- Sol / Başlangıç Kısmı: Ayıcık -->
+        <div class="bear-section" id="bearTrigger">
+            <div class="bear-circle" id="mainBear">🧸</div>
+            <p class="tap-hint" id="tapHint">Sana söylemem gereken bir şey var...<br><strong>Ayıcığa dokun 👆</strong></p>
+        </div>
+
+        <!-- Sağ Kısım: Sorular ve Final -->
+        <div class="content-section" id="rightContent">
+            <!-- Soru Aşaması -->
+            <div id="questionBox">
+                <h2 id="questionText">Açmak istediğine emin misin?</h2>
+                <div class="buttons">
+                    <button type="button" id="yesBtn">Evet</button>
+                    <button type="button" id="noBtn">Hayır</button>
+                </div>
+            </div>
+
+            <!-- Final Aşaması -->
+            <div id="finalBox" class="hidden">
+                <div class="final-title">Senden hoşlanıyorum ama söyleyemiyorum...</div>
+                <div class="sad-bear-box">
+                    <div class="sad-bear">🧸😔</div>
+                    <div class="final-note">
+                        Korktuğumdan mı bilmiyorum veya çekindiğimden mi onu da bilmiyorum ama söyleyemedim. Ben de bu yolu buldum. Cevabın evet de hayır da olsa sorun değil ama cevabını bilmek istiyorum...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isOpened = false;
+        let yesCount = 0;
+        let currentScale = 1;
+
+        const messages = [
+            "Gerçekten emin misin? 🤔",
+            "Bak geri dönüşü yok ama...",
+            "Son kararın mı, açıyorum bak?",
+            "Çok az kaldı, bir kez daha bas..."
+        ];
+
+        const mainCard = document.getElementById("mainCard");
+        const bearTrigger = document.getElementById("bearTrigger");
+        const tapHint = document.getElementById("tapHint");
+        const questionBox = document.getElementById("questionBox");
+        const finalBox = document.getElementById("finalBox");
+        const questionText = document.getElementById("questionText");
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+
+        bearTrigger.addEventListener("click", function() {
+            if (!isOpened) {
+                isOpened = true;
+                mainCard.classList.add("split");
+                tapHint.classList.add("hidden");
+            }
+        });
+
+        yesBtn.addEventListener("click", function() {
+            yesCount++;
+            if (yesCount < 5) {
+                currentScale -= 0.14;
+                yesBtn.style.transform = "scale(" + currentScale + ")";
+                questionText.innerText = messages[yesCount - 1];
+            } else {
+                questionBox.classList.add("hidden");
+                finalBox.classList.remove("hidden");
+            }
+        });
+
+        noBtn.addEventListener("click", function() {
+            noBtn.innerText = "Bence evet...";
+            setTimeout(function() {
+                noBtn.innerText = "Hayır";
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>
