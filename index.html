@@ -23,9 +23,9 @@ button{border:none;padding:11px 22px;border-radius:50px;font-size:15px;font-weig
 #yesBtn{background:linear-gradient(135deg,#ff758c,#ff7eb3);color:#fff;box-shadow:0 5px 15px rgba(255,117,140,.4);z-index:5}
 #noBtn{background:rgba(255,255,255,.15);color:#eee;margin-left:auto}
 .hidden{display:none!important}
-.bismillah-box{text-align:center;padding:30px 10px;animation:pop .5s ease}
-.bismillah-text{font-family:'Caveat',cursive;font-size:34px;color:#ffd166;margin-top:10px}
-@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.mid-box{text-align:center;padding:25px 10px;animation:pop .5s ease}
+.mid-text{font-family:'Caveat',cursive;font-size:30px;color:#ffccd5;margin-top:10px;line-height:1.25}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
 .grid-reveal{animation:gridIn .7s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes gridIn{0%{clip-path:inset(50% 50% 50% 50%);opacity:0;transform:scale(.9)}100%{clip-path:inset(0 0 0 0);opacity:1;transform:scale(1)}}
 .final-title{font-family:'Caveat',cursive;font-size:29px;color:#ff8fa3;margin-bottom:10px}
@@ -33,12 +33,15 @@ button{border:none;padding:11px 22px;border-radius:50px;font-size:15px;font-weig
 .final-note{font-size:13.8px;color:#f1f1f1;line-height:1.55}
 .final-note strong{color:#ffccd5}
 .bottom-snap{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(255,252,0,.14);border:1px solid rgba(255,252,0,.35);color:#fffb96;padding:8px 15px;border-radius:30px;font-size:12.5px;text-align:center;width:max-content;max-width:92%;z-index:3}
+.music-btn{position:fixed;top:15px;right:15px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:7px 13px;border-radius:20px;font-size:12px;cursor:pointer;z-index:10}
 .heart{position:fixed;bottom:-20px;font-size:18px;animation:up 4s linear forwards;pointer-events:none;z-index:1}
 @keyframes up{0%{transform:translateY(0);opacity:.6}100%{transform:translateY(-105vh);opacity:0}}
 @media(max-width:480px){.container.split{gap:12px;padding:22px 14px}.container.split .bear-circle{width:65px;height:65px;font-size:36px}.final-title{font-size:24px}}
 </style>
 </head>
-<body>
+<body onclick="startAudio()" ontouchstart="startAudio()">
+<audio id="bgMusic" src="sarki.mp3" autoplay loop preload="auto"></audio>
+<button type="button" id="musicBtn" class="music-btn" onclick="toggleMusic(event)">🔊 Islak Islak</button>
 <div class="container" id="mainCard">
  <div class="bear-section" onclick="openCard()">
   <div class="bear-circle">🧸</div>
@@ -52,9 +55,9 @@ button{border:none;padding:11px 22px;border-radius:50px;font-size:15px;font-weig
     <button type="button" id="noBtn" onclick="pressNo()">Hayır</button>
    </div>
   </div>
-  <div id="bismillahBox" class="bismillah-box hidden">
-   <div style="font-size:48px">❤️</div>
-   <div class="bismillah-text">Hakkımızda hayırlısı, Bismillah...</div>
+  <div id="midBox" class="mid-box hidden">
+   <div style="font-size:44px">❤️</div>
+   <div class="mid-text">Umarım anlayışla karşılarsın,<br>reddetsen de kabul etsen de...</div>
   </div>
   <div id="finalBox" class="hidden">
    <div class="final-title">Seninle ilk konuştuğumuzdan beri...</div>
@@ -67,10 +70,25 @@ button{border:none;padding:11px 22px;border-radius:50px;font-size:15px;font-weig
 </div>
 <div id="snapFooter" class="bottom-snap hidden">Sen Snapchat'e yaz, beni bi 10 saat ortalıkta göremezsin herhalde 👻🙈</div>
 <script>
-var opened=false,yCount=0,nCount=0,sc=1;
+var opened=false,yCount=0,nCount=0,sc=1,playing=false,manualMute=false;
 var yMsgs=["Gerçekten emin misin? 🤔","Bak geri dönüşü yok ama...","Son kararın mı, açıyorum bak?","Çok az kaldı, bir kez daha yakala!"];
 var nMsgs=["Bence evet 😉","Yanlış tuş sanki 🙈","Hadi ama merak etmedin mi?","O tuş bozuk, diğerine bas 😄","Israr etme, evet de işte ✨"];
-function openCard(){if(!opened){opened=true;document.getElementById("mainCard").classList.add("split");document.getElementById("tapHint").classList.add("hidden");}}
+function startAudio(){
+ if(!playing&&!manualMute){
+  var m=document.getElementById("bgMusic");
+  m.play().then(function(){playing=true;document.getElementById("musicBtn").innerText="🔊 Islak Islak";}).catch(function(){});
+ }
+}
+window.addEventListener("load",startAudio);
+function toggleMusic(e){
+ e.stopPropagation();
+ var m=document.getElementById("bgMusic"),b=document.getElementById("musicBtn");
+ if(playing){m.pause();b.innerText="🔇 Müzik Kapalı";playing=false;manualMute=true;}else{manualMute=false;m.play();b.innerText="🔊 Islak Islak";playing=true;}
+}
+function openCard(){
+ startAudio();
+ if(!opened){opened=true;document.getElementById("mainCard").classList.add("split");document.getElementById("tapHint").classList.add("hidden");}
+}
 function pressYes(){
  yCount++;
  if(yCount<5){
@@ -82,13 +100,13 @@ function pressYes(){
   document.getElementById("questionText").innerText=yMsgs[yCount-1];
  }else{
   document.getElementById("questionBox").classList.add("hidden");
-  var bis=document.getElementById("bismillahBox");bis.classList.remove("hidden");
+  var mid=document.getElementById("midBox");mid.classList.remove("hidden");
   setTimeout(function(){
-   bis.classList.add("hidden");
+   mid.classList.add("hidden");
    var fin=document.getElementById("finalBox");fin.classList.remove("hidden");fin.classList.add("grid-reveal");
    document.getElementById("snapFooter").classList.remove("hidden");
    setInterval(function(){var h=document.createElement("div");h.className="heart";h.innerText="🤍";h.style.left=Math.random()*100+"vw";document.body.appendChild(h);setTimeout(function(){h.remove();},4000);},600);
-  },2200);
+  },2500);
  }
 }
 function pressNo(){var b=document.getElementById("noBtn");b.innerText=nMsgs[nCount%nMsgs.length];nCount++;}
